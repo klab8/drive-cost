@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Cost</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Drive Cost</h1>
+    <p>ドライブ費用計算機</p>
+
+    <p>走行距離（km）</p>
+    <input type="number" id="distance" value="100">
+    <p>
+    <label>
+        <input type="checkbox" id="roundTrip">
+        往復分を計算する
+    </label>
+</p>
+
+    <p>燃費（km/L）</p>
+    <input type="number" id="efficiency" value="12">
+
+    <p>ガソリン単価（円/L）</p>
+    <input type="number" id="price" value="170">
+
+    <p>高速道路代（円）</p>
+    <input type="number" id="toll" value="0">
+
+    <p>駐車場代（円）</p>
+    <input type="number" id="parking" value="0">
+
+    <p>乗車人数（運転者含む）</p>
+    <input type="number" id="people" value="2" min="1">
+
+    <p>運転者の負担軽減率</p>
+    <input type="range" id="discount"
+        min="0" max="100" step="5" value="50"
+        oninput="updateDiscount()">
+    <span id="discountValue">50%</span>
+
+    <p><button onclick="calculate()">計算する</button></p>
+
+    <h2 id="total">合計費用：0円</h2>
+    <p id="driver">運転者：0円</p>
+    <p id="passenger">同乗者：0円</p>
+
+    <script src="script.js"></script>
+</body>
+</html>
