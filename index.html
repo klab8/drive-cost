@@ -34,11 +34,19 @@
     <p>乗車人数（運転者含む）</p>
     <input type="number" id="people" value="2" min="1">
 
-    <p>運転者の負担軽減率</p>
-    <input type="range" id="discount"
-        min="0" max="100" step="5" value="50"
-        oninput="updateDiscount()">
-    <span id="discountValue">50%</span>
+    <p>運転者の支払い割合</p>
+
+<input type="range" id="discount"
+    min="0" max="100" step="5" value="50"
+    oninput="updateDiscount()">
+
+<span id="discountValue">50%</span>
+
+<p>0%：無料 ／ 50%：半額 ／ 100%：均等割り</p>
+
+<p id="discountDescription">
+    運転者は均等割りの50%を支払います。
+</p>
 
     <p><button onclick="calculate()">計算する</button></p>
 

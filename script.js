@@ -1,8 +1,13 @@
 function updateDiscount() {
-    const discount = document.getElementById("discount").value;
+    const discount = Number(
+        document.getElementById("discount").value
+    );
 
     document.getElementById("discountValue").textContent =
         discount + "%";
+
+    document.getElementById("discountDescription").textContent =
+        "運転者は均等割りの" + discount + "%を支払います。";
 }
 
 function calculate() {
@@ -36,7 +41,7 @@ function calculate() {
     let passengerText = "同乗者なし";
 
     if (people > 1) {
-        driver = Math.round(total / people * (1 - discount / 100));
+        driver = Math.floor(total / people * discount / 100);
 
         const remaining = total - driver;
         const passenger = Math.floor(remaining / (people - 1));
