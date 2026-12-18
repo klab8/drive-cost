@@ -1,59 +1,531 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drive Cost</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <h1>Drive Cost</h1>
-    <p>ドライブ費用計算機</p>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drive Cost | klab8</title>
 
-    <p>走行距離（km）</p>
-    <input type="number" id="distance" value="100">
-    <p>
-    <label>
-        <input type="checkbox" id="roundTrip">
-        往復分を計算する
-    </label>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: #091a21;
+    color: #edf6f6;
+}
+
+main {
+    max-width: 520px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0;
+}
+
+h2 {
+    font-size: 18px;
+}
+
+.version {
+    color: #9bb4bd;
+    font-size: 13px;
+}
+
+.subtitle {
+    color: #9bb4bd;
+    font-size: 14px;
+}
+
+.panel {
+    background: #112c37;
+    border: 1px solid #294753;
+    padding: 20px;
+    border-radius: 18px;
+    margin: 20px 0;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    font-size: 13px;
+    color: #c3d6dc;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    background: #0b232d;
+    border: 1px solid #294753;
+    color: white;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #62d9c6;
+}
+
+input[type="checkbox"] {
+    accent-color: #62d9c6;
+}
+
+input:focus-visible, button:focus-visible {
+    outline: 2px solid #62d9c6;
+    outline-offset: 3px;
+}
+
+.ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #9bb4bd;
+}
+
+.note {
+    font-size: 12px;
+    color: #9bb4bd;
+    line-height: 1.7;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: #62d9c6;
+    color: #08282e;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.result {
+    background: linear-gradient(135deg, #184653, #102a37);
+}
+
+#total {
+    font-size: 48px;
+    font-weight: bold;
+    color: #62d9c6;
+    margin: 8px 0;
+}
+
+.metrics {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #41616b;
+    padding-top: 15px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.metrics strong {
+    display: block;
+    font-size: 19px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.pay-card {
+    background: #112c37;
+    border: 1px solid #294753;
+    border-radius: 15px;
+    padding: 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.pay-card strong {
+    font-size: 24px;
+    display: block;
+    margin-top: 10px;
+}
+
+#driver {
+    color: #62d9c6;
+}
+
+#discountValue {
+    color: #62d9c6;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.donut {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 20px auto;
+    display: grid;
+    place-items: center;
+    background: #294753;
+}
+
+.donut-inner {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: #112c37;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font-size: 13px;
+}
+
+#gasPercent {
+    font-size: 30px;
+}
+
+.legend {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #294753;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #9bb4bd;
+    font-size: 12px;
+    margin: 30px 0;
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 12px;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <h1>Drive Cost</h1>
+    <span class="version">Ver.1.3</span>
+</header>
+
+<p class="subtitle">運転する人も、乗る人も。</p>
+
+<section class="panel">
+<h2>ドライブ設定</h2>
+
+<div class="fields">
+
+<label>
+走行距離（km）
+<input type="number" id="distance" value="100">
+</label>
+
+<label>
+燃費（km/L）
+<input type="number" id="efficiency" value="12">
+</label>
+
+<label>
+ガソリン単価（円/L）
+<input type="number" id="price" value="170">
+</label>
+
+<label>
+乗車人数（運転者含む）
+<input type="number" id="people" value="2" min="1">
+</label>
+
+<label>
+高速道路代（円）
+<input type="number" id="toll" value="0">
+</label>
+
+<label>
+駐車場代（円）
+<input type="number" id="parking" value="0">
+</label>
+
+</div>
+
+<p>
+<label>
+<input type="checkbox" id="roundTrip">
+往復分を計算する
+</label>
 </p>
 
-    <p>燃費（km/L）</p>
-    <input type="number" id="efficiency" value="12">
+<p class="note">
+高速道路代・駐車場代は旅行全体の合計額を入力してください。
+</p>
 
-    <p>ガソリン単価（円/L）</p>
-    <input type="number" id="price" value="170">
-
-    <p>高速道路代（円）</p>
-    <input type="number" id="toll" value="0">
-
-    <p>駐車場代（円）</p>
-    <input type="number" id="parking" value="0">
-
-    <p>乗車人数（運転者含む）</p>
-    <input type="number" id="people" value="2" min="1">
-
-    <p>運転者の支払い割合</p>
-
-<input type="range" id="discount"
-    min="0" max="100" step="5" value="50"
-    oninput="updateDiscount()">
+<h2>運転者の支払い割合</h2>
 
 <span id="discountValue">50%</span>
 
-<p>0%：無料 ／ 50%：半額 ／ 100%：均等割り</p>
+<input type="range" id="discount"
+min="0" max="100" step="5" value="50"
+oninput="updateDiscount()">
 
-<p id="discountDescription">
-    運転者は均等割りの50%を支払います。
+<div class="ticks">
+<span>0% 無料</span>
+<span>50% 半額</span>
+<span>100% 均等</span>
+</div>
+
+<p class="note" id="discountDescription">
+運転者は均等割りの50%を支払います。
 </p>
 
-    <p><button onclick="calculate()">計算する</button></p>
+<button onclick="calculate()">費用を計算する</button>
+</section>
 
-    <h2 id="total">合計費用：0円</h2>
-    <p id="driver">運転者：0円</p>
-    <p id="passenger">同乗者：0円</p>
+<section class="panel result">
 
-    <script src="script.js"></script>
+<h2>ドライブ費用合計</h2>
+<div id="total">0円</div>
+
+<div class="metrics">
+<div>
+総走行距離
+<strong id="totalDistance">0 km</strong>
+</div>
+
+<div>
+燃料消費量
+<strong id="fuel">0 L</strong>
+</div>
+</div>
+
+</section>
+
+<div class="cards">
+
+<div class="pay-card">
+運転者
+<strong id="driver">0円</strong>
+</div>
+
+<div class="pay-card">
+同乗者
+<strong id="passenger">0円</strong>
+<p class="note" id="passengerDetail"></p>
+</div>
+
+</div>
+
+<section class="panel">
+
+<h2>費用の内訳</h2>
+
+<div class="donut" id="donut">
+<div class="donut-inner">
+ガソリン代
+<strong id="gasPercent">0%</strong>
+</div>
+</div>
+
+<div class="legend">
+<span style="color:#62d9c6">● ガソリン代</span>
+<strong id="gasCost">0円</strong>
+</div>
+
+<div class="legend">
+<span style="color:#65a9e8">● 高速道路代</span>
+<strong id="tollCost">0円</strong>
+</div>
+
+<div class="legend">
+<span style="color:#e9b96c">● 駐車場代</span>
+<strong id="parkingCost">0円</strong>
+</div>
+
+</section>
+
+<footer>
+Developed by <strong>klab8</strong>
+</footer>
+
+</main>
+
+<script>
+
+function updateDiscount() {
+    const ratio = Number(
+        document.getElementById("discount").value
+    );
+
+    const solo = Number(
+        document.getElementById("people").value
+    ) === 1;
+
+    document.getElementById("discount").disabled = solo;
+
+    document.getElementById("discountValue").textContent =
+        solo ? "—" : ratio + "%";
+
+    document.getElementById("discountDescription").textContent =
+        solo
+        ? "1人で乗車する場合は全額自己負担です。"
+        : "運転者は均等割りの" + ratio + "%を支払います。";
+}
+
+function calculate() {
+
+    const get = id =>
+        Number(document.getElementById(id).value);
+
+    const set = (id, value) =>
+        document.getElementById(id).textContent = value;
+
+    const yen = value =>
+        value.toLocaleString("ja-JP") + "円";
+
+    let distance = get("distance");
+
+    const efficiency = get("efficiency");
+    const price = get("price");
+    const toll = get("toll");
+    const parking = get("parking");
+    const people = get("people");
+    const ratio = get("discount");
+
+    const required = [
+        "distance", "efficiency", "price", "people"
+    ];
+
+    if (
+        required.some(id =>
+            document.getElementById(id).value.trim() === ""
+        ) ||
+        ![distance, efficiency, price, toll, parking, people, ratio]
+            .every(Number.isFinite) ||
+        distance < 0 ||
+        efficiency <= 0 ||
+        price < 0 ||
+        toll < 0 ||
+        parking < 0 ||
+        !Number.isInteger(toll) ||
+        !Number.isInteger(parking) ||
+        people < 1 ||
+        !Number.isSafeInteger(people)
+    ) {
+        alert("正しい数値を入力してください。");
+        return;
+    }
+
+    if (document.getElementById("roundTrip").checked) {
+        distance *= 2;
+    }
+
+    const fuel = distance / efficiency;
+    const gas = Math.round(fuel * price);
+    const total = gas + toll + parking;
+
+    if (
+        !Number.isSafeInteger(total) ||
+        total > Number.MAX_SAFE_INTEGER / 100
+    ) {
+        alert("計算できる範囲を超えています。");
+        return;
+    }
+
+    let driver = total;
+
+    if (people > 1) {
+
+        driver = Math.floor(
+            total * ratio / (people * 100)
+        );
+
+        const remaining = total - driver;
+        const passenger = Math.floor(
+            remaining / (people - 1)
+        );
+
+        const extra = remaining % (people - 1);
+
+        if (extra === 0) {
+
+            set("passenger", yen(passenger));
+            set("passengerDetail", "1人あたり");
+
+        } else {
+
+            set("passenger", yen(passenger) + "〜");
+
+            set(
+                "passengerDetail",
+                extra + "人：" + yen(passenger + 1) +
+                " ／ 残り" +
+                (people - 1 - extra) + "人：" +
+                yen(passenger)
+            );
+        }
+
+    } else {
+
+        set("passenger", "—");
+        set("passengerDetail", "同乗者なし");
+
+    }
+
+    set("total", yen(total));
+    set("driver", yen(driver));
+    set("totalDistance", distance.toLocaleString() + " km");
+    set("fuel", fuel.toFixed(2) + " L");
+
+    set("gasCost", yen(gas));
+    set("tollCost", yen(toll));
+    set("parkingCost", yen(parking));
+
+    const gasP = total > 0 ? gas / total * 100 : 0;
+    const tollP = total > 0 ? toll / total * 100 : 0;
+
+    set("gasPercent", Math.round(gasP) + "%");
+
+    document.getElementById("donut").style.background =
+        total > 0
+        ? `conic-gradient(
+            #62d9c6 0% ${gasP}%,
+            #65a9e8 ${gasP}% ${gasP + tollP}%,
+            #e9b96c ${gasP + tollP}% 100%
+          )`
+        : "#294753";
+}
+
+document.getElementById("people")
+    .addEventListener("input", updateDiscount);
+
+updateDiscount();
+calculate();
+
+</script>
+
 </body>
 </html>
