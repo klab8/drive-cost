@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0+jbz0Rh+uu/Ok1JsCAXJyVP/3N+I/Guzsnz5dU/meg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Drive Cost | klab8</title>
 
@@ -290,7 +292,7 @@ footer {
 
 <input type="range" id="discount"
 min="0" max="100" step="5" value="50"
-oninput="updateDiscount()">
+>
 
 <div class="ticks">
 <span>0% 無料</span>
@@ -302,7 +304,7 @@ oninput="updateDiscount()">
 運転者は均等割りの50%を支払います。
 </p>
 
-<button onclick="calculate()">費用を計算する</button>
+<button id="calculateButton">費用を計算する</button>
 </section>
 
 <section class="panel result">
@@ -525,6 +527,7 @@ document.getElementById("people")
 updateDiscount();
 calculate();
 
+document.getElementById('calculateButton').addEventListener('click',calculate);
 </script>
 
 </body>
